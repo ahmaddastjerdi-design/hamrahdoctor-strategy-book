@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Hamrah Doctor — Investment Memorandum: thesis & evidence foundation. Interactive deck." />
+<title>Hamrah Doctor — Investment Memorandum</title>
+<style>
+  :root{
+    --bg-1:#0a0d07; --bg-2:#171208; --bg-3:#20180a;
+    --border:rgba(255,255,255,.18);
+    --text:#fdfaf3; --muted:#d8cdb4;
+    --a1:#ffd07b; --a2:#ffb865; --cyan:#56e0d2; --danger:#ff8f9f;
+    --shadow:0 30px 80px rgba(0,0,0,.4); --radius:28px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; overflow:hidden; color:var(--text);
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(255,208,123,.16), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(255,184,101,.14), transparent 30%),
+      linear-gradient(135deg,var(--bg-1),var(--bg-2) 55%,var(--bg-3))}
+  body::before,body::after{content:""; position:fixed; width:38vw; height:38vw; border-radius:50%;
+    filter:blur(90px); opacity:.18; pointer-events:none; animation:orb 12s ease-in-out infinite alternate}
+  body::before{background:var(--a1); left:-14vw; top:-10vw}
+  body::after{background:var(--a2); right:-16vw; bottom:-15vw; animation-delay:-5s}
+  @keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vw,3vw,0) scale(1.16)}}
+  @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+  .deck{position:relative; width:100vw; height:100vh; overflow:hidden}
+  .slide{position:absolute; inset:0; padding:clamp(20px,3.4vw,54px); display:grid; place-items:center;
+    opacity:0; transform:translateX(8%) scale(.98); pointer-events:none;
+    transition:opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+  .slide.active{opacity:1; transform:none; pointer-events:auto; z-index:2}
+  .slide.exit-left{transform:translateX(-8%) scale(.98)}
+
+  .glass{width:min(1240px,100%); max-height:calc(100vh - 104px); overflow:auto;
+    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+    border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+    backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%);
+    padding:clamp(22px,3.4vw,48px); position:relative; isolation:isolate}
+  .glass::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+    background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.04),rgba(255,208,123,.24));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none}
+
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:7px 13px; border-radius:999px;
+    border:1px solid rgba(255,208,123,.35); background:rgba(255,208,123,.08); color:#ffe9c2;
+    font-size:.78rem; text-transform:uppercase; letter-spacing:.09em; margin-bottom:18px}
+
+  h1,h2,h3,p{margin-top:0}
+  h1{font-size:clamp(2.4rem,5.4vw,5.2rem); line-height:.98; letter-spacing:-.05em; max-width:16ch; margin-bottom:22px}
+  h2{font-size:clamp(1.7rem,3.3vw,3.2rem); line-height:1.06; letter-spacing:-.035em; margin-bottom:14px; max-width:22ch}
+  h3{font-size:1.1rem; margin-bottom:8px}
+  p{color:var(--muted); font-size:clamp(.98rem,1.2vw,1.12rem); line-height:1.55}
+  strong{color:var(--text)}
+  .gradient-text{background:linear-gradient(90deg,var(--a1),#fff2d6 45%,var(--a2));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  .bq{font-size:.98rem; color:#ffe9c2; margin-bottom:14px}
+  .bq b{color:var(--a1); text-transform:uppercase; letter-spacing:.06em; font-size:.74rem; font-weight:800; margin-right:8px}
+  .thesis{font-size:clamp(1.05rem,1.5vw,1.28rem); color:var(--text); line-height:1.5; max-width:70ch; margin-bottom:8px}
+  .takeaway{margin-top:20px; border-left:4px solid var(--a1); padding:14px 18px; border-radius:12px;
+    background:rgba(255,208,123,.08); color:#fff2d6; font-size:.98rem}
+  .takeaway b{color:var(--a1)}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:20px}
+  .card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:18px;
+    padding:18px 20px; transition:transform .25s ease, background .25s ease, border-color .25s ease}
+  .card:hover{transform:translateY(-4px); background:rgba(255,255,255,.1); border-color:rgba(255,208,123,.35)}
+  .card h3{font-size:1.02rem} .card p{font-size:.92rem}
+  .kicker{color:var(--a1); font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px}
+
+  .metric{font-size:clamp(1.7rem,2.6vw,2.6rem); font-weight:800; letter-spacing:-.04em; color:var(--a1); line-height:1}
+  .metric .u{font-size:.5em; color:var(--muted); font-weight:700}
+  .statgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px}
+  @media(max-width:820px){.statgrid{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:16px}
+  .stat .l{margin-top:8px; font-size:.82rem; color:var(--muted); line-height:1.35}
+  .stat .s{margin-top:6px; font-size:.66rem; color:rgba(255,255,255,.4); font-family:ui-monospace,monospace}
+
+  .flow{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; align-items:center}
+  .chip{padding:9px 13px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:#fdf3dc; font-size:.82rem}
+  .chip.tbd{border-color:rgba(255,143,159,.4); background:rgba(255,143,159,.08); color:#ffd8df}
+  .arrow{color:rgba(255,255,255,.4); font-family:ui-monospace,monospace}
+
+  .placeholder{border:1px dashed rgba(255,208,123,.5); border-radius:14px; padding:14px 18px; margin-top:14px;
+    background:rgba(255,208,123,.05); color:#ffe9c2; font-size:.9rem}
+  .placeholder b{color:var(--a1)}
+
+  .note{border-left:4px solid var(--a1); padding:14px 16px; border-radius:12px; background:rgba(255,208,123,.08); margin-top:18px; color:#fff2d6; font-size:.9rem}
+  .note.warn{border-left-color:var(--danger); background:rgba(255,143,159,.08); color:#ffd8df}
+
+  .btn{border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:var(--text);
+    padding:10px 15px; border-radius:13px; cursor:pointer; transition:.2s ease; font-weight:700; font-size:.92rem}
+  .btn:hover{transform:translateY(-2px); background:rgba(255,255,255,.14)}
+  .btn.primary{color:#241900; border:none; background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 12px 30px rgba(255,208,123,.25)}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+
+  .nav{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:20; display:flex; align-items:center;
+    gap:10px; padding:9px 11px; border:1px solid var(--border); border-radius:999px; background:rgba(20,14,6,.62);
+    backdrop-filter:blur(18px); box-shadow:0 12px 35px rgba(0,0,0,.25)}
+  .nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:1.05rem}
+  .nav button:hover{background:rgba(255,255,255,.15)}
+  .counter{min-width:66px;text-align:center;color:var(--muted);font-size:.85rem}
+  .progress{position:fixed; inset:0 0 auto 0; height:4px; background:rgba(255,255,255,.06); z-index:30}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2),#fff2d6);transition:width .5s ease}
+
+  .fade-up{opacity:0; transform:translateY(18px)}
+  .active .fade-up{animation:reveal .65s ease forwards}
+  .active .fade-up:nth-child(2){animation-delay:.06s}
+  .active .fade-up:nth-child(3){animation-delay:.12s}
+  .active .fade-up:nth-child(4){animation-delay:.18s}
+  .active .fade-up:nth-child(5){animation-delay:.24s}
+  .active .fade-up:nth-child(6){animation-delay:.3s}
+  @keyframes reveal{to{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    body{overflow:auto}.deck{height:auto;overflow:visible}
+    .slide{position:relative;opacity:1;transform:none;pointer-events:auto;min-height:100vh}
+    .nav,.progress{display:none}.grid-2,.grid-3,.cards{grid-template-columns:1fr}.glass{max-height:none}
+  }
+  @media print{
+    body{overflow:visible;background:#fff;color:#111}
+    body::before,body::after,.nav,.progress{display:none}
+    .deck{height:auto;overflow:visible}
+    .slide{position:relative;opacity:1;transform:none;pointer-events:auto;page-break-after:always}
+    .glass{background:#fff;color:#111;box-shadow:none;border:1px solid #ccc;max-height:none}
+    p,.thesis{color:#333}.fade-up{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<main class="deck" id="deck">
+
+<!-- COVER -->
+<section class="slide active">
+  <div class="glass">
+    <div class="eyebrow fade-up">Investment Memorandum · Thesis &amp; Evidence Foundation</div>
+    <h1 class="fade-up">Invest in the region's <span class="gradient-text">Learning Health System</span></h1>
+    <p class="thesis fade-up">Hamrah Doctor turns routine clinical care into a compounding evidence engine — physician-trusted,
+      independent, and backed by a flagship biopharma partner. This memorandum sets out the thesis and the evidence.</p>
+    <div class="statgrid fade-up">
+      <div class="stat"><div class="metric">1</div><div class="l">compounding moat: the learning loop</div></div>
+      <div class="stat"><div class="metric">3</div><div class="l">revenue sides: providers, payers, partners</div></div>
+      <div class="stat"><div class="metric">5</div><div class="l">markets, phased &amp; readiness-gated</div></div>
+      <div class="stat"><div class="metric">B</div><div class="l">evidence grade — sourced, pending verification</div></div>
+    </div>
+    <div class="actions fade-up">
+      <button class="btn primary" onclick="nextSlide()">Read the thesis →</button>
+      <button class="btn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Read this first</div>
+    <h2 class="fade-up">What this document is — and is not</h2>
+    <div class="grid-2 fade-up">
+      <div class="card"><div class="kicker">It is</div><h3>A thesis &amp; evidence foundation</h3><p>The investment logic, the measured demand, the moat, and the model structure — all source-grounded or clearly labeled.</p></div>
+      <div class="card"><div class="kicker">It is not</div><h3>A financial model with invented numbers</h3><p>Market sizes, revenue, unit economics, and the raise are <strong>not fabricated</strong>. They are marked as inputs the company must supply and verify.</p></div>
+    </div>
+    <div class="note warn fade-up">Not an offer of securities. Figures shown are sourced (research grade B) or explicit placeholders. Nothing here is investment advice.</div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">The thesis</div>
+    <h2 class="fade-up">One bet: the system that learns wins the region</h2>
+    <p class="thesis fade-up">Healthcare is going continuous. The first team to build a trusted, physician-centered Learning Health
+      System — and compound its data advantage — captures a durable position across the Middle East and Central Asia.</p>
+    <div class="grid-3 fade-up">
+      <div class="card"><div class="kicker">Why it wins</div><h3>Compounding</h3><p>Trust → use → data → better care → more trust. The loop is the moat.</p></div>
+      <div class="card"><div class="kicker">Why now</div><h3>Measured demand</h3><p>A vast chronic-disease burden meets a mobile-first, insured population.</p></div>
+      <div class="card"><div class="kicker">Why us</div><h3>Unfair advantage</h3><p>A built platform + a flagship biopharma partner (CinnaGen) to fund real programs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Why now — measured demand (Iran)</div>
+    <h2 class="fade-up">The demand signal is measured, not assumed</h2>
+    <div class="statgrid fade-up">
+      <div class="stat"><div class="metric">14.2<span class="u">%</span></div><div class="l">adults with diabetes</div><div class="s">STEPS 2021</div></div>
+      <div class="stat"><div class="metric">~50<span class="u">%</span></div><div class="l">of deaths from CVD (leading cause)</div><div class="s">GBD 2021</div></div>
+      <div class="stat"><div class="metric">63<span class="u">%</span></div><div class="l">overweight or obese</div><div class="s">STEPS 2021</div></div>
+      <div class="stat"><div class="metric">79.6<span class="u">%</span></div><div class="l">internet penetration; ~95% insured</div><div class="s">DataReportal 2025</div></div>
+    </div>
+    <div class="note fade-up">Sourced from public data (WHO, IHME/GBD, Iran STEPS 2021, DataReportal), research grade B pending full-text verification.</div>
+  </div>
+</section>
+
+<!-- COMPANY & PRODUCT -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Company &amp; product</div>
+    <h2 class="fade-up">A built clinical operating system with a flagship partner</h2>
+    <p class="thesis fade-up">Hamrah Doctor is a physician-centered ecosystem; CinnaGen is the first flagship strategic partner — funding programs and evidence, without owning or controlling the platform.</p>
+    <div class="flow fade-up">
+      <span class="chip">Physician &amp; patient apps</span><span class="chip">Telemedicine</span><span class="chip">EHR + e-prescription&#8224;</span>
+      <span class="chip">Connected sensors</span><span class="chip">Advisory CDS</span><span class="chip">RWE · PV · HEOR</span>
+    </div>
+    <div class="note fade-up">&#8224; Capabilities company-stated (2026); licensing, payer integration &amp; AI validation being corroborated before external claims.</div>
+  </div>
+</section>
+
+<!-- MOAT -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">The moat</div>
+    <h2 class="fade-up">A compounding data &amp; trust advantage</h2>
+    <div class="cards fade-up">
+      <div class="card"><div class="kicker">Data</div><h3>The learning loop</h3><p>Every program deepens the data asset; the advantage compounds and is hard to replicate.</p></div>
+      <div class="card"><div class="kicker">Trust</div><h3>Independence &amp; neutrality</h3><p>Physician-led, brand-neutral — the reason clinicians adopt and stay.</p></div>
+      <div class="card"><div class="kicker">Distribution</div><h3>Payer &amp; partner rails</h3><p>e-prescription into national insurers&#8224;; flagship-partner programs at scale.</p></div>
+      <div class="card"><div class="kicker">Regulatory</div><h3>Governance as barrier</h3><p>Clinical, data, and AI governance are hard to build — and a moat once built.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Business model</div>
+    <h2 class="fade-up">Multi-sided value</h2>
+    <p class="thesis fade-up">Revenue accrues from multiple stakeholders — each tied to evidence, not hype.</p>
+    <div class="grid-2 fade-up">
+      <div class="card"><div class="kicker">Providers / systems</div><h3>Platform &amp; programs</h3><p>Clinical OS, disease-program pathways, decision support.</p></div>
+      <div class="card"><div class="kicker">Payers</div><h3>Value &amp; efficiency</h3><p>HEOR evidence, adherence, and population-health insight.</p></div>
+      <div class="card"><div class="kicker">Pharma partners</div><h3>Evidence &amp; programs</h3><p>RWE, pharmacovigilance, PSPs, education — sponsored, not steered.</p></div>
+      <div class="card"><div class="kicker">Patients</div><h3>Continuous care</h3><p>Support and monitoring that improves outcomes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT ECONOMICS -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Unit economics — structure</div>
+    <h2 class="fade-up">The model, with honest placeholders</h2>
+    <p class="thesis fade-up">The unit-economics <strong>framework</strong> is defined; the figures require verified first-party inputs and are shown as ranges with method, never invented.</p>
+    <div class="grid-3 fade-up">
+      <div class="card"><div class="kicker">Acquisition</div><h3>CAC</h3><p>Physician + patient acquisition cost — <em>input required</em>.</p></div>
+      <div class="card"><div class="kicker">Value</div><h3>LTV</h3><p>Retention × revenue per side — <em>input required</em>.</p></div>
+      <div class="card"><div class="kicker">Margin</div><h3>Contribution</h3><p>Per-program contribution with sensitivity ranges — <em>input required</em>.</p></div>
+    </div>
+    <div class="placeholder fade-up"><b>[ To be completed ]</b> CAC, LTV, gross margin, payback, and cohort retention — populated from verified company data, presented with sensitivity ranges and stated method.</div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Market opportunity</div>
+    <h2 class="fade-up">Real demand; sizing to be built bottom-up</h2>
+    <p class="thesis fade-up">The demand is measured at the disease-burden and connectivity level. A defensible TAM/SAM/SOM must be modeled bottom-up from verified inputs — <strong>no market size is invented here</strong>.</p>
+    <div class="flow fade-up">
+      <span class="chip">Burden (sourced)</span><span class="arrow">→</span><span class="chip tbd">Addressable population</span>
+      <span class="arrow">→</span><span class="chip tbd">Price × attach</span><span class="arrow">→</span><span class="chip tbd">TAM / SAM / SOM</span>
+    </div>
+    <div class="placeholder fade-up"><b>[ To be completed ]</b> Bottom-up market model per geography, reconciled top-down, with every figure sourced and a sensitivity range. Phase-1 research found no verifiable regional digital-health market size — so none is claimed.</div>
+  </div>
+</section>
+
+<!-- GTM / ROADMAP -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Go-to-market &amp; roadmap</div>
+    <h2 class="fade-up">Prove in Iran, then expand — gated on readiness</h2>
+    <div class="flow fade-up">
+      <span class="chip">Anchor programs (Iran)</span><span class="arrow">→</span><span class="chip">National proof</span>
+      <span class="arrow">→</span><span class="chip">Afghanistan (conditional)</span><span class="arrow">→</span><span class="chip">Central Asia (sequenced)</span>
+    </div>
+    <div class="note fade-up">Kazakhstan is the most digitally ready expansion market; Afghanistan is conditional on infrastructure. Capital follows proof, not optimism.</div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Risks &amp; mitigations</div>
+    <h2 class="fade-up">The honest risk picture</h2>
+    <div class="cards fade-up">
+      <div class="card"><div class="kicker">Evidence</div><h3>Unverified capabilities</h3><p>Licensing, payer integration, AI validation — <em>mitigant:</em> corroborate before external claims.</p></div>
+      <div class="card"><div class="kicker">Regulatory</div><h3>Multi-market complexity</h3><p>Data localization, telemedicine, SaMD — <em>mitigant:</em> governance-by-design + local counsel.</p></div>
+      <div class="card"><div class="kicker">Adoption</div><h3>Physician trust</h3><p><em>Mitigant:</em> workflow fit + strict neutrality.</p></div>
+      <div class="card"><div class="kicker">Macro</div><h3>Market &amp; currency</h3><p><em>Mitigant:</em> phased, milestone-gated capital.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE ASK -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">The ask</div>
+    <h2 class="fade-up">A milestone-based raise — framework</h2>
+    <p class="thesis fade-up">Structure the raise around evidence milestones, not promises. Amounts and terms are for the company to set with verified financials.</p>
+    <div class="grid-3 fade-up">
+      <div class="card"><div class="kicker">Use of funds</div><h3>Corroborate &amp; validate</h3><p>Licensing evidence, AI validation, integration proof.</p></div>
+      <div class="card"><div class="kicker">Use of funds</div><h3>Anchor programs</h3><p>Launch &amp; prove the loop in 1–2 chronic programs.</p></div>
+      <div class="card"><div class="kicker">Use of funds</div><h3>Evidence engine</h3><p>Registries, RWE, PV, HEOR at national scale.</p></div>
+    </div>
+    <div class="placeholder fade-up"><b>[ To be set by the company ]</b> Raise amount, instrument, valuation, and milestone tranches — from verified financials. No figure is invented here.</div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Evidence &amp; method</div>
+    <h2 class="fade-up">Credibility is the pitch</h2>
+    <div class="grid-2 fade-up">
+      <div class="card"><div class="kicker">Sourced</div><h3>Grade B</h3><p>Burden &amp; connectivity from WHO, GBD, STEPS, DataReportal, ITU, World Bank — pending full-text verification.</p></div>
+      <div class="card"><div class="kicker">First-party</div><h3>Company-stated&#8224;</h3><p>Platform capabilities company-stated; high-stakes items being corroborated.</p></div>
+      <div class="card"><div class="kicker">Verified</div><h3>CinnaGen fit</h3><p>From CinnaGen's public product record; program sponsorship, not prescribing bias.</p></div>
+      <div class="card"><div class="kicker">Absent by choice</div><h3>No invented numbers</h3><p>No market size, revenue, or raise fabricated; placeholders mark verified inputs required.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="slide">
+  <div class="glass" style="text-align:center">
+    <div class="eyebrow fade-up">Investment Memorandum · Close</div>
+    <h2 class="fade-up" style="margin-left:auto;margin-right:auto">A rare thing: a <span class="gradient-text">built platform</span>, measured demand, and a flagship partner</h2>
+    <p class="thesis fade-up" style="margin-left:auto;margin-right:auto">Complete the financial model with verified inputs and this thesis becomes a fundable case. The evidence foundation is laid.</p>
+    <div class="actions fade-up" style="justify-content:center">
+      <button class="btn primary" onclick="goToSlide(0)">Restart</button>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="nav">
+  <button aria-label="Previous" onclick="prevSlide()">←</button>
+  <div class="counter" id="counter">1 / 15</div>
+  <button aria-label="Next" onclick="nextSlide()">→</button>
+</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const progressBar=document.getElementById('progressBar');
+  let current=0;
+  function render(){
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('exit-left',i<current)});
+    counter.textContent=`${current+1} / ${slides.length}`;
+    progressBar.style.width=`${((current+1)/slides.length)*100}%`;
+    history.replaceState(null,'',`#slide-${current+1}`);
+  }
+  function nextSlide(){current=Math.min(current+1,slides.length-1);render()}
+  function prevSlide(){current=Math.max(current-1,0);render()}
+  function goToSlide(i){current=Math.max(0,Math.min(i,slides.length-1));render()}
+  function toggleFullscreen(){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()}
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();nextSlide()}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prevSlide()}
+    if(e.key==='Home')goToSlide(0); if(e.key==='End')goToSlide(slides.length-1);
+    if(e.key.toLowerCase()==='f')toggleFullscreen();
+  });
+  let tx=0;
+  document.addEventListener('touchstart',e=>tx=e.changedTouches[0].screenX,{passive:true});
+  document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-tx; if(dx<-50)nextSlide(); if(dx>50)prevSlide()},{passive:true});
+  const m=location.hash.match(/slide-(\d+)/); if(m)current=Math.max(0,Math.min(Number(m[1])-1,slides.length-1));
+  render();
+</script>
+</body>
+</html>

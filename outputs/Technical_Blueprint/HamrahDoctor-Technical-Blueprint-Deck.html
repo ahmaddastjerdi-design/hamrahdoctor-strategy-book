@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Hamrah Doctor — Technical Blueprint: the AI / Learning Health System architecture. Interactive deck." />
+<title>Hamrah Doctor — Technical Blueprint</title>
+<style>
+  :root{
+    --bg-1:#0b0716; --bg-2:#140b28; --bg-3:#1a1038;
+    --border:rgba(255,255,255,.18);
+    --text:#f8f5ff; --muted:#c7bce0;
+    --a1:#aa86ff; --a2:#79a9ff; --cyan:#56e0d2; --gold:#ffd07b; --danger:#ff8f9f;
+    --shadow:0 30px 80px rgba(0,0,0,.4); --radius:28px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; overflow:hidden; color:var(--text);
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(170,134,255,.18), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(121,169,255,.16), transparent 30%),
+      linear-gradient(135deg,var(--bg-1),var(--bg-2) 55%,var(--bg-3))}
+  body::before,body::after{content:""; position:fixed; width:38vw; height:38vw; border-radius:50%;
+    filter:blur(90px); opacity:.2; pointer-events:none; animation:orb 12s ease-in-out infinite alternate}
+  body::before{background:var(--a1); left:-14vw; top:-10vw}
+  body::after{background:var(--a2); right:-16vw; bottom:-15vw; animation-delay:-5s}
+  @keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vw,3vw,0) scale(1.16)}}
+  @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+  .deck{position:relative; width:100vw; height:100vh; overflow:hidden}
+  .slide{position:absolute; inset:0; padding:clamp(20px,3.4vw,54px); display:grid; place-items:center;
+    opacity:0; transform:translateX(8%) scale(.98); pointer-events:none;
+    transition:opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+  .slide.active{opacity:1; transform:none; pointer-events:auto; z-index:2}
+  .slide.exit-left{transform:translateX(-8%) scale(.98)}
+
+  .glass{width:min(1240px,100%); max-height:calc(100vh - 104px); overflow:auto;
+    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+    border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+    backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%);
+    padding:clamp(22px,3.4vw,48px); position:relative; isolation:isolate}
+  .glass::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+    background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.04),rgba(170,134,255,.24));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none}
+
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:7px 13px; border-radius:999px;
+    border:1px solid rgba(170,134,255,.35); background:rgba(170,134,255,.08); color:#e4d8ff;
+    font-size:.78rem; text-transform:uppercase; letter-spacing:.09em; margin-bottom:18px}
+
+  h1,h2,h3,p{margin-top:0}
+  h1{font-size:clamp(2.4rem,5.4vw,5.2rem); line-height:.98; letter-spacing:-.05em; max-width:16ch; margin-bottom:22px}
+  h2{font-size:clamp(1.7rem,3.3vw,3.2rem); line-height:1.06; letter-spacing:-.035em; margin-bottom:14px; max-width:22ch}
+  h3{font-size:1.1rem; margin-bottom:8px}
+  p{color:var(--muted); font-size:clamp(.98rem,1.2vw,1.12rem); line-height:1.55}
+  strong{color:var(--text)}
+  code{font-family:ui-monospace,"DejaVu Sans Mono",monospace; font-size:.86em; color:#e4d8ff; background:rgba(170,134,255,.12); padding:1px 6px; border-radius:5px}
+  .gradient-text{background:linear-gradient(90deg,var(--a1),#e9dcff 45%,var(--a2));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  .bq{font-size:.98rem; color:#e4d8ff; margin-bottom:14px}
+  .bq b{color:var(--a1); text-transform:uppercase; letter-spacing:.06em; font-size:.74rem; font-weight:800; margin-right:8px}
+  .thesis{font-size:clamp(1.05rem,1.5vw,1.28rem); color:var(--text); line-height:1.5; max-width:70ch; margin-bottom:8px}
+  .takeaway{margin-top:20px; border-left:4px solid var(--a1); padding:14px 18px; border-radius:12px;
+    background:rgba(170,134,255,.08); color:#eae0ff; font-size:.98rem}
+  .takeaway b{color:var(--a1)}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:20px}
+  .card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:18px;
+    padding:18px 20px; transition:transform .25s ease, background .25s ease, border-color .25s ease}
+  .card:hover{transform:translateY(-4px); background:rgba(255,255,255,.1); border-color:rgba(170,134,255,.35)}
+  .card h3{font-size:1.02rem} .card p{font-size:.92rem}
+  .kicker{color:var(--a1); font-weight:800; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px}
+
+  .metric{font-size:clamp(1.7rem,2.6vw,2.6rem); font-weight:800; letter-spacing:-.04em; color:var(--a1); line-height:1}
+
+  .flow{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; align-items:center}
+  .chip{padding:9px 13px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:#efeaff; font-size:.82rem}
+  .chip.corr{border-color:rgba(255,143,159,.4); background:rgba(255,143,159,.08); color:#ffd8df}
+  .chip.gate{border-color:rgba(255,208,123,.4); background:rgba(255,208,123,.08); color:#ffedca}
+  .arrow{color:rgba(255,255,255,.4); font-family:ui-monospace,monospace}
+
+  .layers{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+  .layer{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:center;
+    padding:14px 18px; border-radius:14px; border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(90deg, rgba(170,134,255,.14), rgba(255,255,255,.04))}
+  .layer:nth-child(2){background:linear-gradient(90deg, rgba(121,169,255,.14), rgba(255,255,255,.04))}
+  .layer:nth-child(3){background:linear-gradient(90deg, rgba(86,224,210,.13), rgba(255,255,255,.04))}
+  .layer:nth-child(4){background:linear-gradient(90deg, rgba(255,208,123,.12), rgba(255,255,255,.04))}
+  .layer .ln{font-weight:800; color:#fff; font-size:.98rem}
+  .layer p{margin:0; font-size:.86rem}
+  .loopback{margin-top:10px; text-align:center; font-size:.82rem; color:var(--cyan); font-family:ui-monospace,monospace}
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .pane{border-radius:16px; padding:18px 20px; border:1px solid rgba(255,255,255,.13); background:rgba(255,255,255,.06)}
+  .pane.keep{background:rgba(86,224,210,.08); border-color:rgba(86,224,210,.3)}
+  .plist{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:9px}
+  .plist li{position:relative; padding-left:22px; font-size:.9rem; color:var(--muted); line-height:1.45}
+  .plist li::before{content:""; position:absolute; left:0; top:7px; width:10px; height:10px; border-radius:50%; border:2px solid var(--a1)}
+  .pane.keep .plist li::before{border-color:var(--cyan); border-radius:3px}
+
+  .note{border-left:4px solid var(--a1); padding:14px 16px; border-radius:12px; background:rgba(170,134,255,.08); margin-top:18px; color:#eae0ff; font-size:.9rem}
+  .note.warn{border-left-color:var(--danger); background:rgba(255,143,159,.08); color:#ffd8df}
+
+  .btn{border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:var(--text);
+    padding:10px 15px; border-radius:13px; cursor:pointer; transition:.2s ease; font-weight:700; font-size:.92rem}
+  .btn:hover{transform:translateY(-2px); background:rgba(255,255,255,.14)}
+  .btn.primary{color:#160a2e; border:none; background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 12px 30px rgba(170,134,255,.25)}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+
+  .nav{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:20; display:flex; align-items:center;
+    gap:10px; padding:9px 11px; border:1px solid var(--border); border-radius:999px; background:rgba(16,8,32,.62);
+    backdrop-filter:blur(18px); box-shadow:0 12px 35px rgba(0,0,0,.25)}
+  .nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:1.05rem}
+  .nav button:hover{background:rgba(255,255,255,.15)}
+  .counter{min-width:66px;text-align:center;color:var(--muted);font-size:.85rem}
+  .progress{position:fixed; inset:0 0 auto 0; height:4px; background:rgba(255,255,255,.06); z-index:30}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2),var(--cyan));transition:width .5s ease}
+
+  .fade-up{opacity:0; transform:translateY(18px)}
+  .active .fade-up{animation:reveal .65s ease forwards}
+  .active .fade-up:nth-child(2){animation-delay:.06s}
+  .active .fade-up:nth-child(3){animation-delay:.12s}
+  .active .fade-up:nth-child(4){animation-delay:.18s}
+  .active .fade-up:nth-child(5){animation-delay:.24s}
+  .active .fade-up:nth-child(6){animation-delay:.3s}
+  @keyframes reveal{to{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    body{overflow:auto}.deck{height:auto;overflow:visible}
+    .slide{position:relative;opacity:1;transform:none;pointer-events:auto;min-height:100vh}
+    .nav,.progress{display:none}.grid-2,.grid-3,.cards{grid-template-columns:1fr}.layer{grid-template-columns:1fr}.glass{max-height:none}
+  }
+  @media print{
+    body{overflow:visible;background:#fff;color:#111}
+    body::before,body::after,.nav,.progress{display:none}
+    .deck{height:auto;overflow:visible}
+    .slide{position:relative;opacity:1;transform:none;pointer-events:auto;page-break-after:always}
+    .glass{background:#fff;color:#111;box-shadow:none;border:1px solid #ccc;max-height:none}
+    p,.thesis{color:#333}.fade-up{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<main class="deck" id="deck">
+
+<!-- COVER -->
+<section class="slide active">
+  <div class="glass">
+    <div class="eyebrow fade-up">Technical Blueprint · AI &amp; Learning Health System</div>
+    <h1 class="fade-up">The architecture behind the <span class="gradient-text">learning loop</span></h1>
+    <p class="thesis fade-up">How Hamrah Doctor turns care into continuous learning — data, models, decisions, and evidence — engineered
+      with clinical safety, AI governance, and data sovereignty built in.</p>
+    <div class="flow fade-up">
+      <span class="chip">Data → Models → Decisions → Learning</span><span class="chip">Advisory AI</span><span class="chip">Governed &amp; auditable</span>
+    </div>
+    <div class="actions fade-up">
+      <button class="btn primary" onclick="nextSlide()">Open the blueprint →</button>
+      <button class="btn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">System overview</div>
+    <h2 class="fade-up">One loop, four layers, closed continuously</h2>
+    <div class="layers fade-up">
+      <div class="layer"><span class="ln">Data</span><p>Apps, EHR, connected sensors, PROs → one longitudinal record under standards &amp; provenance.</p></div>
+      <div class="layer"><span class="ln">Models</span><p>Clinical intelligence &amp; AI — advisory, validated, monitored for drift &amp; bias.</p></div>
+      <div class="layer"><span class="ln">Decisions</span><p>Guideline-encoded decision support at the point of care — physician-led.</p></div>
+      <div class="layer"><span class="ln">Learning</span><p>Registries, RWE, HEOR &amp; education improve the next encounter.</p></div>
+    </div>
+    <div class="loopback fade-up">↻ Learning feeds back into Data — feedback velocity is the metric that matters</div>
+  </div>
+</section>
+
+<!-- DATA ARCH -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Layer 1 · Data</div>
+    <h2 class="fade-up">Data architecture &amp; interoperability</h2>
+    <div class="grid-3 fade-up">
+      <div class="card"><div class="kicker">Model</div><h3>Clinical data model</h3><p>Coding standards (<code>ICD</code>, <code>SNOMED</code>, <code>LOINC</code>); one record.</p></div>
+      <div class="card"><div class="kicker">Interop</div><h3>Open standards</h3><p><code>HL7 / FHIR</code>-style interfaces; no walled garden.</p></div>
+      <div class="card"><div class="kicker">Trust</div><h3>Provenance &amp; quality</h3><p>Lineage, validation, and data-quality gates.</p></div>
+    </div>
+    <div class="note fade-up">Interoperability maturity stated per standard — live / planned / UNKNOWN.</div>
+  </div>
+</section>
+
+<!-- SENSING -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Layer 1 · Sensing</div>
+    <h2 class="fade-up">Connected-device ingestion pipeline</h2>
+    <p class="thesis fade-up">ECG, Holter, blood-pressure and glucose flow through a governed signal pipeline into the record and the models.</p>
+    <div class="flow fade-up">
+      <span class="chip">Device</span><span class="arrow">→</span><span class="chip">Ingest &amp; normalize</span><span class="arrow">→</span>
+      <span class="chip">Quality &amp; provenance</span><span class="arrow">→</span><span class="chip">Record</span><span class="arrow">→</span><span class="chip">Models &amp; RPM</span>
+    </div>
+    <div class="note warn fade-up">Device certification &amp; signal-validation status are explicit&#8224; — established before scale.</div>
+  </div>
+</section>
+
+<!-- CDS -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Layer 2–3 · Clinical intelligence</div>
+    <h2 class="fade-up">Decision support engineering</h2>
+    <p class="thesis fade-up">Guideline logic + calculators deliver advisory support that never overrides the physician.</p>
+    <div class="grid-3 fade-up">
+      <div class="card"><div class="kicker">Encode</div><h3>Guidelines → rules</h3><p>Versioned, guideline-selectable thresholds.</p></div>
+      <div class="card"><div class="kicker">Advise</div><h3>Autonomy checkpoints</h3><p>Human-in-command by design; CDS informs, not dictates.</p></div>
+      <div class="card"><div class="kicker">Tools</div><h3>90+ calculators&#8224;</h3><p>Governed, current, point-of-care.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI MODELS -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Layer 2 · AI models</div>
+    <h2 class="fade-up">ECG / Holter interpretation &amp; triage — the model lifecycle</h2>
+    <p class="thesis fade-up">Clinical-grade AI requires a disciplined lifecycle. Deployed advisory-only; <strong>no accuracy is claimed until validation is documented</strong>.</p>
+    <div class="flow fade-up">
+      <span class="chip">Intended use</span><span class="arrow">→</span><span class="chip">Train</span><span class="arrow">→</span>
+      <span class="chip corr">Validate&#8224;</span><span class="arrow">→</span><span class="chip">Deploy (advisory)</span><span class="arrow">→</span><span class="chip">Monitor · drift · bias</span><span class="arrow">↻</span>
+    </div>
+    <div class="note warn fade-up">Validation, subgroup performance, and regulatory (SaMD) status are UNKNOWN until documented&#8224;.</div>
+  </div>
+</section>
+
+<!-- AI GOVERNANCE -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Layer 2 · Governance</div>
+    <h2 class="fade-up">AI governance &amp; MLOps</h2>
+    <p class="thesis fade-up">Governance is operational: versioning, human-in-the-loop, monitoring, audit, and incident response — a precondition for scale.</p>
+    <div class="grid-2 fade-up">
+      <div class="card"><div class="kicker">Pipeline</div><h3>MLOps &amp; versioning</h3><p>Reproducible training, model registry, change control.</p></div>
+      <div class="card"><div class="kicker">Safety</div><h3>Human-in-the-loop</h3><p>Escalation paths; clinician remains the decision-maker.</p></div>
+      <div class="card"><div class="kicker">Monitoring</div><h3>Drift &amp; bias</h3><p>Continuous evaluation across subgroups.</p></div>
+      <div class="card"><div class="kicker">Assurance</div><h3>Audit &amp; incidents</h3><p>Auditable decisions; defined incident response.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE PIPELINE -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Layer 4 · Learning</div>
+    <h2 class="fade-up">Evidence pipelines: registry → RWE → PV → HEOR</h2>
+    <p class="thesis fade-up">Routine care becomes governed evidence — the loop's learning stage, engineered.</p>
+    <div class="flow fade-up">
+      <span class="chip">Care data</span><span class="arrow">→</span><span class="chip">Registry</span><span class="arrow">→</span>
+      <span class="chip">RWE</span><span class="arrow">→</span><span class="chip">Pharmacovigilance</span><span class="arrow">→</span><span class="chip">HEOR</span>
+    </div>
+    <div class="note fade-up">Every evidence output carries method and grade — not asserted.</div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Cross-cutting · Trust</div>
+    <h2 class="fade-up">Security, privacy &amp; data sovereignty</h2>
+    <div class="grid-3 fade-up">
+      <div class="card"><div class="kicker">Privacy</div><h3>By design</h3><p>Consent, minimization, encryption; held for the care relationship.</p></div>
+      <div class="card"><div class="kicker">Residency</div><h3>Per-market localization</h3><p>In-country hosting where required (e.g. Kazakhstan).</p></div>
+      <div class="card"><div class="kicker">Control</div><h3>Access &amp; audit</h3><p>Role-based access, full audit trail, breach response.</p></div>
+    </div>
+    <div class="note fade-up">No commercial partner owns or controls patient data — a design invariant.</div>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Deployment</div>
+    <h2 class="fade-up">Scalability &amp; multi-country topology</h2>
+    <p class="thesis fade-up">A multi-tenant, localizable architecture scales Iran → Afghanistan → Central Asia without re-platforming — with per-market data residency.</p>
+    <div class="split fade-up">
+      <div class="pane">
+        <div class="kicker">Scales with</div>
+        <ul class="plist">
+          <li>Multi-tenant core, localized deployments</li>
+          <li>Language, guideline &amp; pathway localization</li>
+          <li>Per-market data residency &amp; hosting</li>
+        </ul>
+      </div>
+      <div class="pane keep">
+        <div class="kicker">Gated by</div>
+        <ul class="plist">
+          <li>Sourced market readiness</li>
+          <li>Local regulatory &amp; data-sovereignty review</li>
+          <li>Local counsel before entry</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVALUATION -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Measurement</div>
+    <h2 class="fade-up">Evaluation &amp; the learning dashboard</h2>
+    <p class="thesis fade-up">The system is instrumented to prove it works: model performance, safety signals, adoption, and — above all — <strong>feedback velocity</strong> (how fast the loop closes).</p>
+    <div class="flow fade-up">
+      <span class="chip">Model performance</span><span class="chip">Safety &amp; PV signals</span><span class="chip">Adoption &amp; workflow fit</span>
+      <span class="chip">Outcome deltas</span><span class="chip">Feedback velocity</span>
+    </div>
+    <div class="takeaway fade-up"><b>Takeaway</b> If the loop doesn't close faster over time, the architecture isn't working — and the dashboard shows it.</div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Delivery</div>
+    <h2 class="fade-up">Technical roadmap — evidence &amp; corroboration gated</h2>
+    <div class="flow fade-up">
+      <span class="chip">Anchor build</span><span class="chip gate">gate</span>
+      <span class="chip corr">Corroborate &amp; validate&#8224;</span>
+      <span class="chip">National proof</span><span class="chip gate">gate</span>
+      <span class="chip">Multi-country scale</span>
+    </div>
+    <div class="note warn fade-up">No build phase advances without clearing its gate; AI, licensing &amp; integration claims require documentation first.</div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="slide">
+  <div class="glass">
+    <div class="eyebrow fade-up">Evidence &amp; method</div>
+    <h2 class="fade-up">What is designed vs. what is proven</h2>
+    <div class="grid-2 fade-up">
+      <div class="card"><div class="kicker">Designed</div><h3>Architecture</h3><p>This blueprint specifies the intended architecture and governance — the build standard.</p></div>
+      <div class="card"><div class="kicker">Company-stated&#8224;</div><h3>Current capabilities</h3><p>Apps, telemedicine, sensors, EHR, e-prescription, CDS, calculators, AI features — being corroborated.</p></div>
+      <div class="card"><div class="kicker">UNKNOWN</div><h3>AI validation</h3><p>Model performance &amp; SaMD status not claimed until documented.</p></div>
+      <div class="card"><div class="kicker">Standards</div><h3>Reference lenses</h3><p>WHO AI-for-health ethics, FDA/EMA SaMD as reference standards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="slide">
+  <div class="glass" style="text-align:center">
+    <div class="eyebrow fade-up">Technical Blueprint · Close</div>
+    <h2 class="fade-up" style="margin-left:auto;margin-right:auto">A <span class="gradient-text">buildable, governable</span> Learning Health System</h2>
+    <p class="thesis fade-up" style="margin-left:auto;margin-right:auto">Safety, privacy, and auditability are first-class. The architecture is the standard; validation and corroboration make the claims real.</p>
+    <div class="actions fade-up" style="justify-content:center">
+      <button class="btn primary" onclick="goToSlide(0)">Restart</button>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn" onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="nav">
+  <button aria-label="Previous" onclick="prevSlide()">←</button>
+  <div class="counter" id="counter">1 / 14</div>
+  <button aria-label="Next" onclick="nextSlide()">→</button>
+</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const progressBar=document.getElementById('progressBar');
+  let current=0;
+  function render(){
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('exit-left',i<current)});
+    counter.textContent=`${current+1} / ${slides.length}`;
+    progressBar.style.width=`${((current+1)/slides.length)*100}%`;
+    history.replaceState(null,'',`#slide-${current+1}`);
+  }
+  function nextSlide(){current=Math.min(current+1,slides.length-1);render()}
+  function prevSlide(){current=Math.max(current-1,0);render()}
+  function goToSlide(i){current=Math.max(0,Math.min(i,slides.length-1));render()}
+  function toggleFullscreen(){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()}
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();nextSlide()}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prevSlide()}
+    if(e.key==='Home')goToSlide(0); if(e.key==='End')goToSlide(slides.length-1);
+    if(e.key.toLowerCase()==='f')toggleFullscreen();
+  });
+  let tx=0;
+  document.addEventListener('touchstart',e=>tx=e.changedTouches[0].screenX,{passive:true});
+  document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-tx; if(dx<-50)nextSlide(); if(dx>50)prevSlide()},{passive:true});
+  const m=location.hash.match(/slide-(\d+)/); if(m)current=Math.max(0,Math.min(Number(m[1])-1,slides.length-1));
+  render();
+</script>
+</body>
+</html>
