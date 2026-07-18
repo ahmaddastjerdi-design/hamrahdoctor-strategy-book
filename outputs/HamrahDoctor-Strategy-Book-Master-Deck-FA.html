@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="کتاب راهبردی همراه‌دکتر — ارائهٔ اصلی: فرصت، زیست‌بوم، شواهد، مشارکت، گسترش، پرونده و ساخت." />
+<title>همراه‌دکتر — کتاب راهبردی · ارائهٔ اصلی</title>
+<style>
+  :root{
+    --bg-1:#07101d; --bg-2:#0b1830; --bg-3:#0c2440;
+    --border:rgba(255,255,255,.18);
+    --text:#f6fbff; --muted:#b8c7d9;
+    --a1:#56e0d2; --a2:#79a9ff;
+    --cyan:#56e0d2; --gold:#ffd07b; --danger:#ff8f9f; --violet:#aa86ff;
+    --shadow:0 30px 80px rgba(0,0,0,.36); --radius:28px;
+    --font:'Vazirmatn','Vazir','IRANSans','IRANYekan','Tahoma','Segoe UI','Noto Naskh Arabic','DejaVu Sans','FreeSans',sans-serif;
+  }
+  .op {--a1:#56e0d2; --a2:#79a9ff}
+  .eco{--a1:#5fe0a8; --a2:#56e0d2}
+  .ev {--a1:#79a9ff; --a2:#56e0d2}
+  .part{--a1:#aa86ff; --a2:#79a9ff}
+  .exp{--a1:#56cfe0; --a2:#79a9ff}
+  .cas{--a1:#ffd07b; --a2:#ffb865}
+  .bld{--a1:#aa86ff; --a2:#79a9ff}
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; overflow:hidden; color:var(--text); font-family:var(--font);
+    background:
+      radial-gradient(circle at 88% 12%, rgba(86,224,210,.16), transparent 28%),
+      radial-gradient(circle at 12% 18%, rgba(170,134,255,.16), transparent 30%),
+      linear-gradient(135deg,var(--bg-1),var(--bg-2) 55%,var(--bg-3))}
+  body::before,body::after{content:""; position:fixed; width:38vw; height:38vw; border-radius:50%;
+    filter:blur(90px); opacity:.2; pointer-events:none; animation:orb 14s ease-in-out infinite alternate}
+  body::before{background:#56e0d2; right:-14vw; top:-10vw}
+  body::after{background:#aa86ff; left:-16vw; bottom:-15vw; animation-delay:-6s}
+  @keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-5vw,3vw,0) scale(1.16)}}
+  @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+  .deck{position:relative; width:100vw; height:100vh; overflow:hidden}
+  .slide{position:absolute; inset:0; padding:clamp(20px,3.4vw,54px); display:grid; place-items:center;
+    opacity:0; transform:translateX(-8%) scale(.98); pointer-events:none;
+    transition:opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+  .slide.active{opacity:1; transform:none; pointer-events:auto; z-index:2}
+  .slide.exit-left{transform:translateX(8%) scale(.98)}
+
+  .glass{width:min(1240px,100%); max-height:calc(100vh - 104px); overflow:auto;
+    background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06));
+    border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+    backdrop-filter:blur(24px) saturate(145%); -webkit-backdrop-filter:blur(24px) saturate(145%);
+    padding:clamp(22px,3.4vw,48px); position:relative; isolation:isolate; text-align:right}
+  .glass::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+    background:linear-gradient(225deg,rgba(255,255,255,.5),rgba(255,255,255,.04),color-mix(in srgb, var(--a1) 40%, transparent));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none}
+
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; padding:7px 14px; border-radius:999px;
+    border:1px solid color-mix(in srgb, var(--a1) 40%, transparent); background:color-mix(in srgb, var(--a1) 10%, transparent);
+    color:var(--text); font-size:.82rem; letter-spacing:.02em; margin-bottom:18px}
+
+  h1,h2,h3,p{margin-top:0}
+  h1{font-size:clamp(2.2rem,5vw,4.8rem); line-height:1.15; letter-spacing:-.01em; max-width:20ch; margin-bottom:22px}
+  h2{font-size:clamp(1.6rem,3.1vw,3rem); line-height:1.2; margin-bottom:14px; max-width:26ch}
+  h3{font-size:1.12rem; margin-bottom:8px}
+  p{color:var(--muted); font-size:clamp(1rem,1.2vw,1.14rem); line-height:1.85}
+  strong{color:var(--text)}
+  .gradient-text{background:linear-gradient(270deg,var(--a1),#eaf7ff 45%,var(--a2));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  code{font-family:ui-monospace,"DejaVu Sans Mono",monospace; direction:ltr; unicode-bidi:embed; font-size:.86em; color:var(--text); background:color-mix(in srgb,var(--a1) 14%,transparent); padding:1px 6px; border-radius:5px}
+  .ltr{direction:ltr; unicode-bidi:embed; display:inline-block}
+
+  .bq{font-size:1rem; color:var(--text); margin-bottom:14px; opacity:.92}
+  .bq b{color:var(--a1); font-size:.8rem; font-weight:800; margin-inline-end:8px}
+  .thesis{font-size:clamp(1.08rem,1.5vw,1.32rem); color:var(--text); line-height:1.75; max-width:74ch; margin-bottom:8px}
+  .takeaway{margin-top:20px; border-inline-start:4px solid var(--a1); padding:14px 18px; border-radius:12px;
+    background:color-mix(in srgb,var(--a1) 10%,transparent); color:var(--text); font-size:1rem}
+  .takeaway b{color:var(--a1)}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .cards{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:20px}
+  .card{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:18px;
+    padding:18px 20px; transition:transform .25s ease, background .25s ease, border-color .25s ease}
+  .card:hover{transform:translateY(-4px); background:rgba(255,255,255,.11); border-color:color-mix(in srgb,var(--a1) 40%,transparent)}
+  .card h3{font-size:1.04rem} .card p{font-size:.95rem; line-height:1.75}
+  .kicker{color:var(--a1); font-weight:800; font-size:.82rem; letter-spacing:.02em; margin-bottom:6px}
+
+  .metric{font-size:clamp(1.8rem,2.6vw,2.7rem); font-weight:800; color:var(--a1); line-height:1; direction:ltr; text-align:right; unicode-bidi:bidi-override}
+  .metric .u{font-size:.5em; color:var(--muted); font-weight:700}
+  .statgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px}
+  @media(max-width:820px){.statgrid{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:16px}
+  .stat .l{margin-top:8px; font-size:.86rem; color:var(--muted); line-height:1.55}
+  .stat .s{margin-top:6px; font-size:.7rem; color:rgba(255,255,255,.42); font-family:ui-monospace,monospace; direction:ltr}
+
+  .flow{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; align-items:center}
+  .chip{padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.07); color:#eaf8ff; font-size:.86rem}
+  .chip.flag{border-color:rgba(255,208,123,.4); background:rgba(255,208,123,.08); color:#ffedca}
+  .chip.corr{border-color:rgba(255,143,159,.4); background:rgba(255,143,159,.08); color:#ffd8df}
+  .arrow{color:rgba(255,255,255,.4); font-family:ui-monospace,monospace}
+
+  .layers{display:flex; flex-direction:column; gap:9px; margin-top:16px}
+  .layer{display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:center; padding:13px 18px; border-radius:14px;
+    border:1px solid rgba(255,255,255,.13); background:linear-gradient(270deg, color-mix(in srgb,var(--a1) 16%,transparent), rgba(255,255,255,.04))}
+  .layer .ln{font-weight:800; color:#fff; font-size:1rem} .layer p{margin:0; font-size:.9rem; line-height:1.7}
+  .loopback{margin-top:9px; text-align:center; font-size:.9rem; color:var(--a1)}
+
+  .matrix{width:100%; border-collapse:collapse; font-size:.9rem; margin-top:8px}
+  .matrix th,.matrix td{padding:9px 12px; text-align:right; border-bottom:1px solid rgba(255,255,255,.1)}
+  .matrix th{font-size:.74rem; color:var(--muted); font-weight:700}
+  .matrix td.p{color:#fff; font-weight:700} .matrix td.e{color:var(--muted); font-size:.84rem}
+  .fit{display:inline-flex; align-items:center; gap:7px; font-size:.82rem}
+  .dot{width:10px;height:10px;border-radius:3px}
+  .f-s .dot{background:var(--cyan)} .f-s{color:var(--cyan)}
+  .f-m .dot{background:var(--gold)} .f-m{color:var(--gold)}
+  .f-l .dot{background:#9fb0c4} .f-l{color:#9fb0c4}
+
+  .bars{display:flex; flex-direction:column; gap:10px; margin-top:16px; max-width:600px}
+  .bar{display:grid; grid-template-columns:120px 1fr 58px; align-items:center; gap:12px; font-size:.86rem; color:var(--muted)}
+  .bar .track{height:8px; background:rgba(255,255,255,.1); border-radius:999px; overflow:hidden}
+  .bar .fill{height:100%; background:linear-gradient(270deg,var(--a2),var(--a1)); border-radius:999px}
+  .bar .v{text-align:left; color:var(--a1); direction:ltr}
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .pane{border-radius:16px; padding:18px 20px; border:1px solid rgba(255,255,255,.13); background:rgba(255,255,255,.06)}
+  .pane.keep{background:color-mix(in srgb,var(--cyan) 10%,transparent); border-color:color-mix(in srgb,var(--cyan) 30%,transparent)}
+  .plist{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:9px}
+  .plist li{position:relative; padding-inline-start:22px; font-size:.94rem; color:var(--muted); line-height:1.7}
+  .plist li::before{content:""; position:absolute; inset-inline-start:0; top:9px; width:10px; height:10px; border-radius:50%; border:2px solid var(--a1)}
+  .pane.keep .plist li::before{border-color:var(--cyan); border-radius:3px}
+
+  .loop svg{width:100%; height:auto; display:block; max-width:360px; margin:0 auto}
+  .loopwrap{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:center; margin-top:8px}
+  @media(max-width:860px){.loopwrap{grid-template-columns:1fr}}
+  .lstep{display:flex; gap:14px; align-items:flex-start; margin-bottom:11px}
+  .lstep .n{font-size:11px; color:var(--a1); border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:5px 8px; flex:0 0 auto; direction:ltr}
+  .lstep h4{margin:0 0 2px; font-size:1.02rem; color:#fff} .lstep p{margin:0; font-size:.9rem; line-height:1.7}
+
+  .note{border-inline-start:4px solid var(--a1); padding:14px 16px; border-radius:12px; background:color-mix(in srgb,var(--a1) 10%,transparent); margin-top:18px; color:var(--text); font-size:.94rem; opacity:.95; line-height:1.8}
+  .note.warn{border-inline-start-color:var(--danger); background:rgba(255,143,159,.08)}
+
+  .divider .glass{text-align:center; background:linear-gradient(200deg, color-mix(in srgb,var(--a1) 20%,transparent), rgba(255,255,255,.05))}
+  .divider .secnum{font-size:clamp(3rem,8vw,7rem); font-weight:900; line-height:1; direction:ltr;
+    background:linear-gradient(270deg,var(--a1),var(--a2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .divider h2{margin:12px auto 10px; max-width:24ch}
+  .divider p{max-width:64ch; margin:0 auto}
+  .divider .src-tag{margin-top:16px; font-size:.78rem; letter-spacing:.04em; color:var(--a1)}
+
+  .toc{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px}
+  @media(max-width:820px){.toc{grid-template-columns:1fr}}
+  .toc div{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:center; padding:10px 13px; border-radius:12px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); font-size:.9rem}
+  .toc .num{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;font-weight:900;font-size:.85rem;
+    background:linear-gradient(135deg,var(--a1),var(--a2));color:#06131d}
+
+  .btn{border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:var(--text);
+    padding:11px 18px; border-radius:13px; cursor:pointer; transition:.2s ease; font-weight:700; font-size:.96rem; font-family:var(--font)}
+  .btn:hover{transform:translateY(-2px); background:rgba(255,255,255,.14)}
+  .btn.primary{color:#04151b; border:none; background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 12px 30px rgba(0,0,0,.2)}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px}
+
+  .nav{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:20; display:flex; align-items:center;
+    gap:10px; padding:9px 11px; border:1px solid var(--border); border-radius:999px; background:rgba(8,18,31,.62);
+    backdrop-filter:blur(18px); box-shadow:0 12px 35px rgba(0,0,0,.25)}
+  .nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:1.05rem}
+  .nav button:hover{background:rgba(255,255,255,.15)}
+  .counter{min-width:74px;text-align:center;color:var(--muted);font-size:.9rem;direction:ltr}
+  .progress{position:fixed; inset:0 0 auto 0; height:4px; background:rgba(255,255,255,.06); z-index:30}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(270deg,#56e0d2,#79a9ff,#aa86ff);transition:width .5s ease; margin-inline-start:auto}
+
+  .fade-up{opacity:0; transform:translateY(18px)}
+  .active .fade-up{animation:reveal .65s ease forwards}
+  .active .fade-up:nth-child(2){animation-delay:.06s}
+  .active .fade-up:nth-child(3){animation-delay:.12s}
+  .active .fade-up:nth-child(4){animation-delay:.18s}
+  .active .fade-up:nth-child(5){animation-delay:.24s}
+  .active .fade-up:nth-child(6){animation-delay:.3s}
+  @keyframes reveal{to{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    body{overflow:auto}.deck{height:auto;overflow:visible}
+    .slide{position:relative;opacity:1;transform:none;pointer-events:auto;min-height:100vh}
+    .nav,.progress{display:none}.grid-2,.grid-3,.cards,.loopwrap{grid-template-columns:1fr}.layer{grid-template-columns:1fr}.glass{max-height:none}
+  }
+  @media print{
+    body{overflow:visible;background:#fff;color:#111}
+    body::before,body::after,.nav,.progress{display:none}
+    .deck{height:auto;overflow:visible}
+    .slide{position:relative;opacity:1;transform:none;pointer-events:auto;page-break-after:always}
+    .glass{background:#fff;color:#111;box-shadow:none;border:1px solid #ccc;max-height:none}
+    p,.thesis,.bq{color:#333}.fade-up{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><span id="progressBar"></span></div>
+<main class="deck" id="deck">
+
+<!-- COVER -->
+<section class="slide op active">
+  <div class="glass">
+    <div class="eyebrow fade-up">کتاب راهبردی همراه‌دکتر · ارائهٔ اصلی</div>
+    <h1 class="fade-up">سیستم‌عامل بالینی برای <span class="gradient-text">مراقبت پیوسته</span></h1>
+    <p class="thesis fade-up">یک ارائه، تمام راهبرد: فرصت، زیست‌بوم، شواهد و هوش مصنوعی، مشارکت با سیناژن، گسترش، پروندهٔ سرمایه‌گذاری و ساخت.</p>
+    <div class="statgrid fade-up">
+      <div class="stat"><div class="metric">۲</div><div class="l">جلد: راهبرد و اجرا</div></div>
+      <div class="stat"><div class="metric">۷</div><div class="l">بخش در این ارائه</div></div>
+      <div class="stat"><div class="metric">۵</div><div class="l">بازار، مرحله‌ای و مشروط</div></div>
+      <div class="stat"><div class="metric">B</div><div class="l">ردهٔ شواهد — مستند، در انتظار راستی‌آزمایی</div></div>
+    </div>
+    <div class="actions fade-up">
+      <button class="btn primary" onclick="nextSlide()">شروع →</button>
+      <button class="btn" onclick="toggleFullscreen()">تمام‌صفحه</button>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section class="slide op">
+  <div class="glass">
+    <div class="eyebrow fade-up">ایدهٔ محوری</div>
+    <h2 class="fade-up">هر تعامل مراقبتی می‌تواند تعامل بعدی را بهتر کند — اگر سامانه برای یادگیری ساخته شده باشد.</h2>
+    <p class="thesis fade-up">همراه‌دکتر سیستم‌عامل بالینیِ مستقل و مورد اعتماد پزشکان برای مراقبت پیوسته است. مزیت دفاعی آن یک
+      <strong>حلقهٔ یادگیریِ فزاینده</strong> است. یک شریک راهبردی، این حلقه را در مقیاس ملی شتاب می‌دهد — بدون آنکه مالک آن شود.</p>
+    <div class="flow fade-up">
+      <span class="chip">مستقل و مورد اعتماد</span><span class="chip">پیوسته، نه اپیزودیک</span><span class="chip">مزیت دفاعیِ فزایندهٔ داده</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="slide op">
+  <div class="glass">
+    <div class="eyebrow fade-up">کل کتاب، در یک نقشه</div>
+    <h2 class="fade-up">این ارائهٔ اصلی چه چیزی را در بر می‌گیرد</h2>
+    <div class="toc fade-up">
+      <div><span class="num">۱</span><span><strong>فرصت</strong> — آیندهٔ سلامت، حلقهٔ یادگیری، تقاضای اندازه‌گیری‌شده</span></div>
+      <div><span class="num">۲</span><span><strong>زیست‌بوم</strong> — سیستم‌عامل بالینی، برنامه‌های بیماری، تجویز، دستگاه‌ها</span></div>
+      <div><span class="num">۳</span><span><strong>شواهد، ایمنی و هوش مصنوعی</strong> — RWE/PV/HEOR، حاکمیت هوش مصنوعی</span></div>
+      <div><span class="num">۴</span><span><strong>مشارکت</strong> — سیناژن به‌عنوان نخستین شریک راهبردی پرچم‌دار</span></div>
+      <div><span class="num">۵</span><span><strong>گسترش</strong> — ایران، افغانستان، آسیای میانه</span></div>
+      <div><span class="num">۶</span><span><strong>پرونده</strong> — مدل کسب‌وکار و منطق سرمایه‌گذاری</span></div>
+      <div><span class="num">۷</span><span><strong>ساخت</strong> — معماری فنی و هوش مصنوعی، نقشهٔ راه</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1 -->
+<section class="slide op divider">
+  <div class="glass">
+    <div class="secnum fade-up">۰۱</div>
+    <h2 class="fade-up">فرصت</h2>
+    <p class="fade-up">چرا اکنون یک سیستم‌عامل بالینی اجتناب‌ناپذیر است — و چرا این منطقه، نقطهٔ آغاز است.</p>
+    <div class="src-tag fade-up">جلد یک · بخش الف</div>
+  </div>
+</section>
+
+<section class="slide op">
+  <div class="glass">
+    <div class="eyebrow fade-up">آیندهٔ سلامت</div>
+    <h2 class="fade-up">پیوسته، هوشمند و یادگیرنده</h2>
+    <div class="loopwrap fade-up">
+      <div class="loop">
+        <svg viewBox="0 0 380 380" aria-label="حلقهٔ یادگیری">
+          <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#56e0d2"/></marker></defs>
+          <circle cx="190" cy="190" r="132" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>
+          <path d="M190 58 A132 132 0 0 1 304 256" fill="none" stroke="#56e0d2" stroke-width="2.4" marker-end="url(#ah)"/>
+          <path d="M304 256 A132 132 0 0 1 76 256" fill="none" stroke="#56e0d2" stroke-width="2.4" marker-end="url(#ah)" opacity=".85"/>
+          <path d="M76 256 A132 132 0 0 1 190 58" fill="none" stroke="#56e0d2" stroke-width="2.4" marker-end="url(#ah)" opacity=".7"/>
+          <g font-family="Vazirmatn,Tahoma,DejaVu Sans,sans-serif" font-size="12" fill="#eaf8ff" text-anchor="middle">
+            <circle cx="190" cy="58" r="28" fill="#0b1830" stroke="#56e0d2" stroke-width="2"/><text x="190" y="62">مراقبت</text>
+            <circle cx="304" cy="256" r="28" fill="#0b1830" stroke="#56e0d2" stroke-width="2"/><text x="304" y="260">پایش</text>
+            <circle cx="76" cy="256" r="28" fill="#0b1830" stroke="#56e0d2" stroke-width="2"/><text x="76" y="260">شواهد</text>
+            <circle cx="190" cy="190" r="42" fill="#56e0d2"/><text x="190" y="187" fill="#06131d" font-weight="bold">یادگیری</text><text x="190" y="203" fill="#06131d" font-size="9">حلقه</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p class="thesis">سلامت از حالت اپیزودیک به <strong>پیوسته</strong>، و از شهود به <strong>شواهدِ درون‌حلقه</strong> در حال گذار است.</p>
+        <div class="lstep"><span class="n">۰۱</span><div><h4>سقفِ مراقبتِ اپیزودیک</h4><p>مراقبتی که فقط هنگام ویزیت رخ می‌دهد، نمی‌تواند بیماری مزمن را مدیریت کند.</p></div></div>
+        <div class="lstep"><span class="n">۰۲</span><div><h4>پیوستگی، واحدِ ارزش است</h4><p>ارزش در سراسر مسیر بیمار انباشته می‌شود، نه در یک تراکنش.</p></div></div>
+        <div class="lstep"><span class="n">۰۳</span><div><h4>حلقه فزاینده است</h4><p>اعتماد ← استفاده ← داده ← مراقبت بهتر ← اعتماد بیشتر.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide op">
+  <div class="glass">
+    <div class="eyebrow fade-up">چرا اکنون — تقاضای اندازه‌گیری‌شده (ایران)</div>
+    <h2 class="fade-up">سیگنالِ تقاضا اندازه‌گیری شده است، نه فرض‌شده</h2>
+    <div class="statgrid fade-up">
+      <div class="stat"><div class="metric">۱۴٫۲٪</div><div class="l">بزرگسالان مبتلا به دیابت</div><div class="s">STEPS 2021</div></div>
+      <div class="stat"><div class="metric">~۵۰٪</div><div class="l">مرگ‌ها ناشی از بیماری قلبی‌عروقی (شایع‌ترین علت)</div><div class="s">GBD 2021</div></div>
+      <div class="stat"><div class="metric">۶۳٪</div><div class="l">دارای اضافه‌وزن یا چاقی</div><div class="s">STEPS 2021</div></div>
+      <div class="stat"><div class="metric">۷۹٫۶٪</div><div class="l">نفوذ اینترنت؛ حدود ۹۵٪ تحت پوشش بیمه</div><div class="s">DataReportal 2025</div></div>
+    </div>
+    <div class="note fade-up">مستند به منابع عمومی (WHO، IHME/GBD، STEPS ایران ۲۰۲۱، DataReportal) — شواهد ردهٔ B، در انتظار راستی‌آزمایی کامل متن.</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="slide eco divider">
+  <div class="glass">
+    <div class="secnum fade-up">۰۲</div>
+    <h2 class="fade-up">زیست‌بوم</h2>
+    <p class="fade-up">نه یک اپلیکیشن — یک سیستم‌عامل بالینیِ پزشک‌محور که اجزای آن در یک حلقه به هم می‌پیوندند.</p>
+    <div class="src-tag fade-up">جلد یک · بخش ب</div>
+  </div>
+</section>
+
+<section class="slide eco">
+  <div class="glass">
+    <div class="eyebrow fade-up">سیستم‌عامل بالینی</div>
+    <h2 class="fade-up">یک سامانه، با پزشک در مرکز</h2>
+    <div class="flow fade-up">
+      <span class="chip">اپ‌های پزشک و بیمار</span><span class="chip">پزشکی از راه دور بلادرنگ</span><span class="chip">پروندهٔ الکترونیک سلامت</span>
+      <span class="chip">نسخهٔ الکترونیک ← تأمین و بیمه سلامت</span><span class="chip">پشتیبان تصمیمِ توصیه‌ای</span><span class="chip">+۹۰ ماشین‌حساب بالینی</span>
+      <span class="chip">نوار قلب · هولتر · فشار خون · قند</span><span class="chip">تفسیر و تریاژ با هوش مصنوعی</span><span class="chip">RWE · PV · HEOR</span>
+    </div>
+    <div class="note fade-up">&#8224; قابلیت‌ها اعلام‌شده توسط شرکت (۲۰۲۶)؛ مجوزها، اتصال به بیمه‌ها و اعتبارسنجی هوش مصنوعی در حال مستندسازی است.</div>
+  </div>
+</section>
+
+<section class="slide eco">
+  <div class="glass">
+    <div class="eyebrow fade-up">برنامه‌های محوری · تجویز · دستگاه‌ها</div>
+    <h2 class="fade-up">ابتدا بیماری‌های مزمن — مبتنی بر گایدلاین و بی‌طرف نسبت به برند</h2>
+    <div class="grid-3 fade-up">
+      <div class="card"><div class="kicker">محور</div><h3>قلبی‌متابولیک</h3><p>دیابت، فشار خون، خطر قلبی و کلیوی، چاقی — بیشترین بار بیماری و آماده‌ترین برای حلقه.</p></div>
+      <div class="card"><div class="kicker">تجویز</div><h3>هوشمند و توصیه‌ای</h3><p>مبتنی بر گایدلاین، پزشک‌محور و بی‌طرف نسبت به برند. پشتیبان تصمیم راهنمایی می‌کند، نه دیکته.</p></div>
+      <div class="card"><div class="kicker">حس‌گری</div><h3>دستگاه‌های متصل</h3><p>نوار قلب/هولتر/فشار خون/قند + پایش از راه دور + پیامدهای گزارش‌شده توسط بیمار، نیمهٔ پایشِ حلقه را می‌بندند.</p></div>
+    </div>
+    <div class="takeaway fade-up"><b>جمع‌بندی</b> ترتیب برنامه‌ها بر پایهٔ بارِ مستندِ بیماری × اجماعِ گایدلاین × امکان‌پذیریِ پایش.</div>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="slide ev divider">
+  <div class="glass">
+    <div class="secnum fade-up">۰۳</div>
+    <h2 class="fade-up">شواهد، ایمنی و هوش مصنوعی</h2>
+    <p class="fade-up">مراقبتِ روزمره به شواهدِ معتبر تبدیل می‌شود — و هوش مصنوعی تنها با حاکمیت صریح به‌کار می‌رود.</p>
+    <div class="src-tag fade-up">جلد یک · بخش ج</div>
+  </div>
+</section>
+
+<section class="slide ev">
+  <div class="glass">
+    <div class="eyebrow fade-up">موتور شواهد</div>
+    <h2 class="fade-up">از مراقبتِ روزمره تا رجیستری، RWE، PV و HEOR</h2>
+    <div class="flow fade-up">
+      <span class="chip">دادهٔ مراقبت</span><span class="arrow">←</span><span class="chip">رجیستری</span><span class="arrow">←</span>
+      <span class="chip">شواهد دنیای واقعی</span><span class="arrow">←</span><span class="chip">پایش ایمنی دارو</span><span class="arrow">←</span><span class="chip">اقتصاد سلامت و پیامدها</span>
+    </div>
+    <p class="thesis fade-up" style="margin-top:18px">مرحلهٔ «شواهد» در حلقه — چیزی که هیچ تیم اموردارویی نمی‌تواند به‌تنهایی بسازد، و دلیلِ پیوستنِ یک شریک است.</p>
+  </div>
+</section>
+
+<section class="slide ev">
+  <div class="glass">
+    <div class="eyebrow fade-up">حاکمیت هوش مصنوعی و ایمنی بالینی</div>
+    <h2 class="fade-up">هوش مصنوعی در ردهٔ بالینی — تنها اگر اثبات شود</h2>
+    <p class="thesis fade-up">کاربردِ توصیه‌ای، اعتبارسنجی، پایش، کنترل سوگیری و اقتدار انسانی. حاکمیت یک <strong>پیش‌شرط</strong> است، نه افزوده.</p>
+    <div class="flow fade-up">
+      <span class="chip">فقط توصیه‌ای</span><span class="chip">اعتبارسنجی‌شده</span><span class="chip">پایش‌شده (رانش/سوگیری)</span><span class="chip">انسان در حلقه</span><span class="chip">قابل ممیزی</span>
+    </div>
+    <div class="note warn fade-up">تا زمانی که اعتبارسنجی مستند نشود&#8224; هیچ ادعایی دربارهٔ دقت یا کارایی تفسیر نوار قلب/هولتر/تریاژ مطرح نمی‌شود.</div>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="slide part divider">
+  <div class="glass">
+    <div class="secnum fade-up">۰۴</div>
+    <h2 class="fade-up">مشارکت</h2>
+    <p class="fade-up">سیناژن به‌عنوان نخستین شریک راهبردی پرچم‌دار — شتاب‌دهندهٔ حلقه، بدون مالکیت آن.</p>
+    <div class="src-tag fade-up">جلد یک · بخش د</div>
+  </div>
+</section>
+
+<section class="slide part">
+  <div class="glass">
+    <div class="eyebrow fade-up">چرا سیناژن — تناسب راهبردی</div>
+    <h2 class="fade-up">سبد محصولات سیناژن با برنامه‌هایی که حلقه سریع‌تر در آن‌ها فزاینده می‌شود، هم‌راستاست</h2>
+    <table class="matrix fade-up">
+      <thead><tr><th>برنامهٔ همراه‌دکتر</th><th>حضور سیناژن (محصولات تأییدشدهٔ عمومی)</th><th>تناسب</th></tr></thead>
+      <tbody>
+        <tr><td class="p">دیابت / چاقی</td><td class="e">لیراگلوتاید (Melitide/Maciza)؛ آفلیبرسپت</td><td><span class="fit f-s"><span class="dot"></span>قوی</span></td></tr>
+        <tr><td class="p">نورولوژی / ام‌اس</td><td class="e">CinnoVex (اینترفرون بتا-۱a)؛ اوکرلیزوماب</td><td><span class="fit f-s"><span class="dot"></span>قوی</span></td></tr>
+        <tr><td class="p">خودایمنی</td><td class="e">آدالیموماب (CinnoRA)؛ گوسلکوماب</td><td><span class="fit f-s"><span class="dot"></span>قوی</span></td></tr>
+        <tr><td class="p">آنکولوژی / هماتولوژی</td><td class="e">پمبرولیزوماب، نیوولوماب، EPO؛ mAbهای آریوژن</td><td><span class="fit f-s"><span class="dot"></span>قوی</span></td></tr>
+        <tr><td class="p">فشار خون بالا</td><td class="e">بدون محصول مستقیم — بی‌طرفیِ برند حفظ می‌شود</td><td><span class="fit f-l"><span class="dot"></span>پلتفرم‌محور</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note fade-up">تناسب = حمایت از برنامه و تولید شواهد، هرگز به‌معنای سوگیری در تجویز نیست.</div>
+  </div>
+</section>
+
+<section class="slide part">
+  <div class="glass">
+    <div class="eyebrow fade-up">مدل — شریک پرچم‌دار، نه مالک</div>
+    <h2 class="fade-up">مشارکتی که استقلال را تقویت می‌کند</h2>
+    <div class="split fade-up">
+      <div class="pane">
+        <div class="kicker">آنچه یک شریک به‌دست می‌آورد</div>
+        <ul class="plist">
+          <li>حمایت از برنامه‌های واقعیِ بیماری در مقیاس</li>
+          <li>شواهدِ معتبر RWE، پایش ایمنی دارو و HEOR</li>
+          <li>تحولِ اموردارویی و دسترسی به پزشکان</li>
+          <li>جایگاهِ پیشگام با گسترش زیست‌بوم</li>
+        </ul>
+      </div>
+      <div class="pane keep">
+        <div class="kicker">آنچه همیشه مستقل می‌ماند</div>
+        <ul class="plist">
+          <li>دادهٔ بیمار متعلق به رابطهٔ مراقبتی است</li>
+          <li>پزشکان تصمیم می‌گیرند — اختیار مطلق است</li>
+          <li>تجویز بی‌طرف نسبت به برند باقی می‌ماند</li>
+          <li>هیچ شریکی مالک یا کنترل‌کنندهٔ زیست‌بوم نیست</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="slide exp divider">
+  <div class="glass">
+    <div class="secnum fade-up">۰۵</div>
+    <h2 class="fade-up">گسترش</h2>
+    <p class="fade-up">ابتدا در ایران اثبات؛ سپس گسترش — مرحله‌ای و مشروط به آمادگیِ اندازه‌گیری‌شده.</p>
+    <div class="src-tag fade-up">جلد یک · بخش هـ</div>
+  </div>
+</section>
+
+<section class="slide exp">
+  <div class="glass">
+    <div class="eyebrow fade-up">ملی ← منطقه‌ای</div>
+    <h2 class="fade-up">برنامه‌محور، اعتمادمحور، مشروط به آمادگی</h2>
+    <div class="flow fade-up">
+      <span class="chip">لنگر (ایران)</span><span class="arrow">←</span><span class="chip">اثباتِ ملی</span><span class="arrow">←</span>
+      <span class="chip">افغانستان (مشروط)</span><span class="arrow">←</span><span class="chip">آسیای میانه (مرحله‌ای)</span>
+    </div>
+    <div class="bars fade-up">
+      <div class="bar"><span>قزاقستان</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="v">93.4%</span></div>
+      <div class="bar"><span>ازبکستان</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="v">89.5%</span></div>
+      <div class="bar"><span>ایران</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="v">79.6%</span></div>
+      <div class="bar"><span>تاجیکستان</span><span class="track"><span class="fill" style="width:57%"></span></span><span class="v">56.8%</span></div>
+      <div class="bar"><span>افغانستان</span><span class="track"><span class="fill" style="width:18%"></span></span><span class="v">17.7%</span></div>
+    </div>
+    <div class="note fade-up">نفوذ اینترنت — ITU / World Bank / DataReportal، ۲۰۲۳–۲۵. سرمایه در پیِ اثبات می‌آید، نه خوش‌بینی.</div>
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="slide cas divider">
+  <div class="glass">
+    <div class="secnum fade-up">۰۶</div>
+    <h2 class="fade-up">پرونده</h2>
+    <p class="fade-up">مدلی چندوجهی و قابل‌دفاع و منطقِ سرمایه‌گذاریِ صادقانه — بدون هیچ عددِ ساختگی.</p>
+    <div class="src-tag fade-up">جلد یک · بخش و · یادداشت سرمایه‌گذاری</div>
+  </div>
+</section>
+
+<section class="slide cas">
+  <div class="glass">
+    <div class="eyebrow fade-up">مدل کسب‌وکار و مزیت دفاعی</div>
+    <h2 class="fade-up">ارزشِ چندوجهی؛ مزیت دفاعیِ فزایندهٔ داده</h2>
+    <div class="cards fade-up">
+      <div class="card"><div class="kicker">ارائه‌دهندگان</div><h3>پلتفرم و برنامه‌ها</h3><p>سیستم‌عامل بالینی + مسیرهای برنامهٔ بیماری.</p></div>
+      <div class="card"><div class="kicker">بیمه‌گران</div><h3>ارزش و کارایی</h3><p>HEOR، پایبندی به درمان و بینشِ سلامت جمعیت.</p></div>
+      <div class="card"><div class="kicker">شرکا</div><h3>شواهد و برنامه‌ها</h3><p>RWE، PV، برنامه‌های حمایت از بیمار، آموزش — حمایت‌شده، نه هدایت‌شده.</p></div>
+      <div class="card"><div class="kicker">مزیت دفاعی</div><h3>حلقهٔ یادگیری</h3><p>داده ← مراقبت بهتر ← دادهٔ بیشتر. اعتماد در طول زمان عمیق‌تر می‌شود.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide cas">
+  <div class="glass">
+    <div class="eyebrow fade-up">منطق سرمایه‌گذاری — صادقانه</div>
+    <h2 class="fade-up">تأمین مالی بر پایهٔ نقاط‌عطفِ شواهد</h2>
+    <p class="thesis fade-up">تز و تقاضا واقعی و مستند است. ارقام مالی — اندازهٔ بازار، اقتصادِ واحد، جذب سرمایه — نیازمند ورودی‌های راستی‌آزمایی‌شده است و <strong>هرگز ساخته نمی‌شود</strong>.</p>
+    <div class="flow fade-up">
+      <span class="chip">بارِ بیماری (مستند)</span><span class="arrow">←</span><span class="chip corr">جمعیت هدف</span>
+      <span class="arrow">←</span><span class="chip corr">قیمت × نرخ پذیرش</span><span class="arrow">←</span><span class="chip corr">TAM / SAM / SOM</span>
+    </div>
+    <div class="note warn fade-up">پژوهش فاز ۱ هیچ اندازهٔ بازارِ سلامت دیجیتالِ قابل‌راستی‌آزمایی برای منطقه نیافت — پس هیچ عددی ادعا نمی‌شود. مدل مالی = تکمیل با ورودی‌های راستی‌آزمایی‌شده.</div>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="slide bld divider">
+  <div class="glass">
+    <div class="secnum fade-up">۰۷</div>
+    <h2 class="fade-up">ساخت</h2>
+    <p class="fade-up">این راهبرد واقعی است چون قابل‌ساخت است — معماری، هوش مصنوعی و نقشهٔ راهِ دروازه‌بندی‌شده.</p>
+    <div class="src-tag fade-up">جلد دو · نقشهٔ فنی</div>
+  </div>
+</section>
+
+<section class="slide bld">
+  <div class="glass">
+    <div class="eyebrow fade-up">معماری مرجع</div>
+    <h2 class="fade-up">یک حلقه، چهار لایه، بسته‌شونده به‌طور پیوسته</h2>
+    <div class="layers fade-up">
+      <div class="layer"><span class="ln">داده</span><p>اپ‌ها، پروندهٔ سلامت، حسگرها، پیامدهای بیمار ← یک پروندهٔ طولی تحت استانداردها و منشأ.</p></div>
+      <div class="layer"><span class="ln">مدل‌ها</span><p>هوش بالینی و هوش مصنوعی — توصیه‌ای، اعتبارسنجی‌شده، پایش‌شده.</p></div>
+      <div class="layer"><span class="ln">تصمیم‌ها</span><p>پشتیبان تصمیمِ مبتنی بر گایدلاین در نقطهٔ مراقبت — پزشک‌محور.</p></div>
+      <div class="layer"><span class="ln">یادگیری</span><p>رجیستری‌ها، RWE، HEOR و آموزش، تعامل بعدی را بهبود می‌بخشند.</p></div>
+    </div>
+    <div class="loopback fade-up">↻ یادگیری به داده بازمی‌گردد — سرعتِ بستنِ حلقه، معیارِ اصلی است</div>
+  </div>
+</section>
+
+<section class="slide bld">
+  <div class="glass">
+    <div class="eyebrow fade-up">چرخهٔ حیاتِ مدل و تحویل</div>
+    <h2 class="fade-up">هوش مصنوعیِ حاکمیت‌شده، و نقشهٔ راهِ دروازه‌بندی‌شده</h2>
+    <div class="flow fade-up">
+      <span class="chip">کاربردِ موردنظر</span><span class="arrow">←</span><span class="chip corr">اعتبارسنجی&#8224;</span><span class="arrow">←</span>
+      <span class="chip">استقرار (توصیه‌ای)</span><span class="arrow">←</span><span class="chip">پایش</span><span class="arrow">↻</span>
+    </div>
+    <div class="flow fade-up" style="margin-top:12px">
+      <span class="chip">ساختِ لنگر</span><span class="chip flag">دروازه</span><span class="chip corr">مستندسازی&#8224;</span>
+      <span class="chip">اثباتِ ملی</span><span class="chip flag">دروازه</span><span class="chip">مقیاس‌پذیری</span>
+    </div>
+    <div class="takeaway fade-up"><b>جمع‌بندی</b> هیچ فازِ ساخت بدون عبور از دروازهٔ خود پیش نمی‌رود؛ ادعاهای هوش مصنوعی/مجوز/اتصال ابتدا نیازمند مستندسازی‌اند.</div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="slide op">
+  <div class="glass">
+    <div class="eyebrow fade-up">شواهد و روش</div>
+    <h2 class="fade-up">آنچه طراحی‌شده در برابر آنچه اثبات‌شده</h2>
+    <div class="grid-2 fade-up">
+      <div class="card"><div class="kicker">مستند</div><h3>شواهد ردهٔ B</h3><p>بارِ بیماری و اتصال از WHO، GBD، STEPS، DataReportal، ITU، World Bank — در انتظار راستی‌آزمایی کامل متن.</p></div>
+      <div class="card"><div class="kicker">اعلامِ شرکت&#8224;</div><h3>قابلیت‌های کنونی</h3><p>قابلیت‌ها اعلام‌شده توسط شرکت؛ هوش مصنوعی توصیه‌ای؛ مجوز/اتصال در حال مستندسازی.</p></div>
+      <div class="card"><div class="kicker">تأییدشده</div><h3>تناسب سیناژن</h3><p>از سابقهٔ عمومیِ محصولات سیناژن؛ حمایت از برنامه، نه سوگیری در تجویز.</p></div>
+      <div class="card"><div class="kicker">عمداً غایب</div><h3>بدون عددِ ساختگی</h3><p>هیچ اندازهٔ بازار، درآمد یا جذب سرمایه‌ای ساخته نشده؛ دادهٔ راستی‌آزمایی‌نشده «نامعلوم» علامت خورده است.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="slide op">
+  <div class="glass" style="text-align:center">
+    <div class="eyebrow fade-up">ارائهٔ اصلی · جمع‌بندی</div>
+    <h2 class="fade-up" style="margin-inline:auto">نخستین سازندهٔ <span class="gradient-text">نظام سلامت یادگیرندهٔ منطقه</span> — و در کنار هم.</h2>
+    <p class="thesis fade-up" style="margin-inline:auto">بارِ بیماری واقعی و اندازه‌گیری‌شده است. زیست‌بوم ساخته شده. تناسبِ راهبردی تأیید شده. استقلال مهندسی شده.
+      آنچه می‌ماند، یک شریکِ بنیان‌گذار است — و شواهدی که هر ادعا را قابل‌اتکا کند.</p>
+    <div class="actions fade-up" style="justify-content:center">
+      <button class="btn primary" onclick="goToSlide(0)">شروع دوباره</button>
+      <button class="btn" onclick="window.print()">چاپ / ذخیرهٔ PDF</button>
+      <button class="btn" onclick="toggleFullscreen()">تمام‌صفحه</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="nav">
+  <button aria-label="بعدی" onclick="nextSlide()">←</button>
+  <div class="counter" id="counter">۱ / ۲۵</div>
+  <button aria-label="قبلی" onclick="prevSlide()">→</button>
+</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const progressBar=document.getElementById('progressBar');
+  let current=0;
+  const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+  function render(){
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('exit-left',i<current)});
+    counter.textContent=`${fa(current+1)} / ${fa(slides.length)}`;
+    progressBar.style.width=`${((current+1)/slides.length)*100}%`;
+    history.replaceState(null,'',`#slide-${current+1}`);
+  }
+  function nextSlide(){current=Math.min(current+1,slides.length-1);render()}
+  function prevSlide(){current=Math.max(current-1,0);render()}
+  function goToSlide(i){current=Math.max(0,Math.min(i,slides.length-1));render()}
+  function toggleFullscreen(){document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.()}
+  document.addEventListener('keydown',e=>{
+    if(['ArrowLeft','PageDown',' '].includes(e.key)){e.preventDefault();nextSlide()}
+    if(['ArrowRight','PageUp'].includes(e.key)){e.preventDefault();prevSlide()}
+    if(e.key==='Home')goToSlide(0); if(e.key==='End')goToSlide(slides.length-1);
+    if(e.key.toLowerCase()==='f')toggleFullscreen();
+  });
+  let tx=0;
+  document.addEventListener('touchstart',e=>tx=e.changedTouches[0].screenX,{passive:true});
+  document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-tx; if(dx>50)nextSlide(); if(dx<-50)prevSlide()},{passive:true});
+  const m=location.hash.match(/slide-(\d+)/); if(m)current=Math.max(0,Math.min(Number(m[1])-1,slides.length-1));
+  render();
+</script>
+</body>
+</html>
